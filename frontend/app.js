@@ -43,23 +43,17 @@ form.addEventListener("submit", async (event) => {
 
   try {
 
-    const response = await fetch(
-      API_BASE_URL,
-      {
-        method: "POST",
+    const params = new URLSearchParams();
 
-        headers: {
-          "Content-Type": "application/json"
-        },
+    params.append("email", email);
+    params.append("name", name);
+    params.append("role", name);
+    params.append("message", message);
 
-        body: JSON.stringify({
-          email: email,
-          name: name,
-          role: role,
-          message: message
-        })
-      }
-    );
+    const response = await fetch(API_BASE_URL, {
+      method: "POST",
+      body: params
+    });
 
     const data =
       await response.json().catch(() => ({}));
