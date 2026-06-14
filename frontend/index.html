@@ -1,38 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Email Sender</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FlashSend</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<main class="container">
-    <section class="card">
-        <h1>Send Email</h1>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>⚡ FlashSend</h1>
+
         <p class="subtitle">
-            Enter an email address. We'll send the message with the PDF attached.
+            Send your resume instantly using your Gmail account.
         </p>
 
         <form id="send-form">
-            <label for="email">Recipient email</label>
-            <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="name@example.com"
-                    required
-                    autocomplete="email"
-            />
 
-            <button type="submit" id="submit-btn">Send Email</button>
+            <label for="email">
+                HR Email
+            </label>
+
+            <input
+                    id="email"
+                    type="email"
+                    required
+                    placeholder="hr@company.com">
+
+            <label for="name">
+                HR Name
+                <span class="optional">(Optional)</span>
+            </label>
+
+            <input
+                    id="name"
+                    type="text"
+                    placeholder="Priya">
+
+            <label for="role">
+                Job Role
+                <span class="optional">(Optional)</span>
+            </label>
+
+            <input
+                    id="role"
+                    type="text"
+                    placeholder="Software Engineer - Backend">
+
+            <label for="message">
+                Custom Note
+                <span class="optional">(Optional)</span>
+            </label>
+
+            <textarea
+                    id="message"
+                    placeholder="A friend referred me for this opportunity...">
+</textarea>
+
+            <button
+                    id="submit-btn"
+                    type="submit">
+
+                Send Resume
+
+            </button>
+
         </form>
 
-        <p id="status" class="status" hidden></p>
-    </section>
-</main>
+        <div
+                id="status"
+                class="status"
+                hidden>
+        </div>
+
+        <div class="footer">
+
+            Resume will be attached automatically 📄
+
+        </div>
+
+    </div>
+
+</div>
 
 <script src="config.js"></script>
 <script src="app.js"></script>
+
 </body>
 </html>

@@ -1,5 +1,10 @@
 const form = document.getElementById("send-form");
+
 const emailInput = document.getElementById("email");
+const nameInput = document.getElementById("name");
+const roleInput = document.getElementById("role");
+const messageInput = document.getElementById("message");
+
 const submitBtn = document.getElementById("submit-btn");
 const statusEl = document.getElementById("status");
 
@@ -17,11 +22,19 @@ function clearStatus() {
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
+
   clearStatus();
 
   const email = emailInput.value.trim();
+  const name = nameInput.value.trim();
+  const role = roleInput.value.trim();
+  const message = messageInput.value.trim();
+
   if (!email) {
-    showStatus("Please enter an email address.", "error");
+    showStatus(
+      "Please enter an HR email address.",
+      "error"
+    );
     return;
   }
 
@@ -29,27 +42,76 @@ form.addEventListener("submit", async (event) => {
   submitBtn.textContent = "Sending...";
 
   try {
-    const response = await fetch(`${API_BASE_URL}api/send-email`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }),
-    });
 
-    const data = await response.json().catch(() => ({}));
+    const response = await fetch(
+      API_BASE_URL,
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          email: email,
+          name: name,
+          role: role,
+          message: message
+        })
+      }
+    );
+
+    const data =
+      await response.json().catch(() => ({}));
 
     if (!response.ok) {
-      const detail = data.detail || "Something went wrong. Please try again.";
-      const message = typeof detail === "string" ? detail : JSON.stringify(detail);
-      showStatus(message, "error");
+
+      showStatus(
+        data.error ||
+        "Something went wrong.",
+        "error"
+      );
+
       return;
     }
 
-    showStatus(data.message || "Email sent successfully.", "success");
-    form.reset();
-  } catch {
-    showStatus("Could not reach the server. Is the backend running?", "error");
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Send Email";
+    if (data.success) {
+
+      showStatus(
+        "Resume sent successfully! 🚀",
+        "success"
+      );
+
+      form.reset();
+
+    } else {
+
+      showStatus(
+        data.error ||
+        "Something went wrong.",
+        "error"
+      );
+
+    }
+
   }
+
+  catch (err) {
+
+    showStatus(
+      "Unable to connect to FlashSend.",
+      "error"
+    );
+
+  }
+
+  finally {
+
+    submitBtn.disabled = false;
+
+    submitBtn.textContent =
+      "Send Resume";
+
+  }
+
 });
