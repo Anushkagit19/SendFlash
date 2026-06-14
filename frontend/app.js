@@ -47,7 +47,7 @@ form.addEventListener("submit", async (event) => {
 
     params.append("email", email);
     params.append("name", name);
-    params.append("role", name);
+    params.append("role", role);
     params.append("message", message);
 
     const response = await fetch(API_BASE_URL, {
